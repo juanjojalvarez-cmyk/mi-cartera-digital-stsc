@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08182f">
+<meta name="description" content="Tu documentación, siempre contigo y protegida.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Mi Cartera Digital · STS-C</title>
+<style>
+:root{--navy:#08182f;--navy2:#10294b;--gold:#f2c66d;--ink:#eef4ff;--muted:#a8b8d1;--panel:#122b4b;--line:#294566}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#214b70 0,#102744 32%,#07152b 72%);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#f7d98d,#b77b27);display:grid;place-items:center;box-shadow:0 8px 24px #0006}.logo svg{width:31px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800}.brand h1{font-size:18px;margin:2px 0 0;letter-spacing:.2px}.round{width:42px;height:42px;border:1px solid #49617d;background:#122b4b;color:white;border-radius:50%;font-size:19px}
+.hero{position:relative;overflow:hidden;border:1px solid #476181;border-radius:27px;padding:24px 22px;background:linear-gradient(125deg,#173c63,#0b1b35 70%);box-shadow:0 18px 40px #0004}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-55px;top:-80px;border:1px solid #f2c66d66;box-shadow:0 0 0 18px #f2c66d0c,0 0 0 38px #f2c66d0a}.hero-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.hero h2{font-size:27px;line-height:1.1;margin:10px 0 8px;max-width:390px}.hero p{color:#c5d3e7;margin:0;font-size:13px;line-height:1.5;max-width:390px}.wallet-art{width:86px;height:76px;flex-shrink:0;filter:drop-shadow(0 10px 10px #0005)}.gold{color:var(--gold)}.hero-actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}.primary,.secondary{border:0;border-radius:14px;padding:12px 15px;font-weight:750;font-size:13px}.primary{background:linear-gradient(135deg,#f7d98d,#d69b42);color:#14233b;box-shadow:0 5px 15px #0003}.secondary{background:#ffffff12;color:#f4f7ff;border:1px solid #ffffff28}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 2px 13px}.section-head h3{margin:0;font-size:17px}.section-head span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{border:1px solid #ffffff1c;border-radius:19px;padding:15px;text-align:left;color:white;min-height:116px;background:linear-gradient(145deg,#18395e,#102642);position:relative;overflow:hidden;box-shadow:0 8px 18px #0002}.tile:after{content:"";position:absolute;width:85px;height:85px;border:1px solid #ffffff12;border-radius:50%;right:-30px;bottom:-38px}.tile .ico{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:10px;background:#ffffff16}.tile strong{display:block;font-size:14px}.tile small{display:block;color:#b5c6dc;font-size:11px;margin-top:4px}.tile:nth-child(2){background:linear-gradient(145deg,#15534d,#123b42)}.tile:nth-child(3){background:linear-gradient(145deg,#59355d,#322647)}.tile:nth-child(4){background:linear-gradient(145deg,#174e71,#12344e)}.tile:nth-child(5){background:linear-gradient(145deg,#79521f,#49361f)}.tile:nth-child(6){background:linear-gradient(145deg,#493c78,#292b54)}.tile:nth-child(7){background:linear-gradient(145deg,#174f64,#123349)}.tile:nth-child(8){background:linear-gradient(145deg,#71374d,#43263e)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tool{background:#ffffff0c;border:1px solid #ffffff1c;border-radius:16px;color:#edf4ff;padding:13px 7px;text-align:center;font-size:11px;font-weight:700}.tool b{display:block;font-size:23px;margin-bottom:7px}.privacy{margin-top:19px;border:1px solid #d8b66c55;background:#f2c66d0c;border-radius:17px;padding:13px;display:flex;gap:11px;align-items:center}.privacy .lock{font-size:24px}.privacy strong{font-size:12px}.privacy p{font-size:10px;color:#b9c8dc;margin:3px 0 0;line-height:1.4}
+footer{text-align:center;color:#8195b2;font-size:10px;padding:22px 8px 10px}.overlay{position:fixed;inset:0;background:#020914c9;display:none;align-items:end;justify-content:center;padding:12px;z-index:5}.sheet{width:min(100%,600px);max-height:88vh;overflow:auto;background:#102541;border:1px solid #526985;border-radius:24px;padding:20px;box-shadow:0 20px 60px #0009}.sheet h2{margin:0 0 7px;font-size:20px}.sheet p{color:#b6c6dc;font-size:12px;line-height:1.5}.sheet label{display:block;font-size:12px;color:#d8e3f2;margin:13px 0 6px}.sheet input,.sheet select,.sheet textarea{width:100%;border-radius:12px;border:1px solid #405a78;background:#091a30;color:white;padding:12px;outline:none}.sheet input[type=file]{font-size:11px}.sheet .actions{display:flex;gap:9px;margin-top:18px}.sheet .actions button{flex:1}.doc-list{display:grid;gap:9px}.doc{background:#ffffff0b;border:1px solid #ffffff1a;border-radius:13px;padding:12px;display:flex;align-items:center;justify-content:space-between}.doc strong{font-size:13px}.doc small{display:block;color:#9eb0ca;margin-top:4px;font-size:10px}.empty{border:1px dashed #59718d;border-radius:15px;padding:22px;text-align:center;color:#afc0d7;font-size:12px}.search{margin-top:14px}.hidden{display:none!important}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:126px}.hero{padding:30px}.hero h2{font-size:32px}}
+
+.scanner-stage{position:relative;background:#050d19;border:1px solid #49617d;border-radius:17px;overflow:hidden;touch-action:none;margin-top:12px}
+#scanCanvas{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain}
+.scan-tip{font-size:11px!important;color:#d8c58f!important;margin:9px 0!important}
+.scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.scan-actions button{width:100%}
+
+
+#pinGate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 80% 0%,#214b70,#07152b 70%);display:flex;align-items:center;justify-content:center;padding:24px}
+.pin-card{width:min(100%,390px);background:#102541;border:1px solid #526985;border-radius:24px;padding:26px;text-align:center;box-shadow:0 20px 60px #0009}
+.pin-card .pin-logo{font-size:38px;margin-bottom:12px}.pin-card h2{margin:0 0 8px}.pin-card p{font-size:13px;color:#b6c6dc;line-height:1.5}
+.pin-card input{width:100%;text-align:center;letter-spacing:12px;font-size:28px;font-weight:800;border-radius:12px;border:1px solid #49617d;background:#091a30;color:white;padding:14px;margin:12px 0}
+.pin-card button{width:100%;margin-top:8px}.pin-error{color:#ffb4a9!important;min-height:20px}.recovery-box{display:none;text-align:left;background:#091a30;border:1px solid #d8b66c66;border-radius:14px;padding:13px;margin:12px 0}.recovery-code{font:700 14px/1.7 ui-monospace,monospace;letter-spacing:1px;overflow-wrap:anywhere;color:#f7d98d;background:#ffffff0b;padding:10px;border-radius:9px}.pin-link{background:none;border:0;color:#f2c66d;text-decoration:underline;font-size:12px;margin-top:12px;padding:7px}
+
+</style>
+
+</head>
+<body>
+
+<div id="pinGate">
+ <div class="pin-card">
+  <div class="pin-logo">🔐</div>
+  <h2 id="pinTitle">Protege tu cartera</h2>
+  <p id="pinIntro">Crea un PIN de cuatro cifras. Si lo olvidas, no habrá recuperación del acceso en esta versión.</p>
+  <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN de cuatro cifras" placeholder="••••">
+  <input id="pinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Repite el PIN" placeholder="Repite el PIN" style="display:none">
+  <div class="recovery-box" id="recoverySetup"><strong>Tu clave de recuperación</strong><p>Guárdala ahora en papel o en un lugar seguro fuera de esta cartera. La necesitarás si olvidas el PIN.</p><div class="recovery-code" id="recoveryCode"></div><button class="secondary" id="copyRecovery" type="button">Copiar clave</button><button class="primary" id="savedRecovery" type="button">Ya la he guardado · Continuar</button></div>
+  <div class="recovery-box" id="recoveryPanel"><strong>Recuperar acceso</strong><p>1. Copia la clave desde tu foto con Google Lens. 2. Pulsa «Pegar clave» aquí. La nueva clave de recuperación son 8 números (0–9), en un solo bloque. También se aceptan las claves antiguas de 24 o 48 caracteres para actualizarla.</p><input id="recoveryInput" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clave de recuperación (8 números)" style="letter-spacing:1px;font-size:13px"><div style="display:flex;gap:8px;margin-top:7px"><button class="secondary" id="pasteRecovery" type="button" style="flex:1">📋 Pegar clave</button><button class="secondary" id="clearRecovery" type="button" style="flex:1">Borrar</button></div><p id="recoveryLength" style="margin:7px 0 10px;font-size:11px">0 caracteres</p><input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN (4 cifras)" style="letter-spacing:8px"><input id="newPinConfirm" type="password" inputmode="numeric" maxlength="4" placeholder="Repite el nuevo PIN" style="letter-spacing:8px"><button class="primary" id="recoverSubmit" type="button">Restablecer PIN</button><button class="secondary" id="cancelRecovery" type="button">Volver</button></div>
+  <p class="pin-error" id="pinError"></p>
+  <button class="primary" id="pinSubmit">Continuar</button>
+  <button class="pin-link" id="showRecovery" type="button">He olvidado mi PIN</button>
+ </div>
+</div>
+
+<div class="app" id="mainApp">
+<header><div class="brand"><div class="logo"><svg viewBox="0 0 48 48" fill="none"><path d="M8 15 27 5l13 8-20 12L8 15Z" fill="#18304b"/><path d="M8 15v20l13 8V25L8 15Z" fill="#294c70"/><path d="m21 25 19-12v20L21 43V25Z" fill="#10243d"/><path d="M29 27h11v8H29a4 4 0 0 1 0-8Z" fill="#e9bd65"/><circle cx="31" cy="31" r="1.4" fill="#253b54"/></svg></div><div><div class="eyebrow">EDICIÓN PARA AFILIADOS</div><h1>Mi Cartera Digital</h1><div style="font-size:10px;letter-spacing:2px;color:#f2c66d;font-weight:900;margin-top:3px">STS-C</div></div></div><button class="round" id="settings" aria-label="Ajustes">⚙</button></header>
+<section class="hero"><div class="hero-top"><div><div class="eyebrow">EDICIÓN STS-C · TODO EN SU SITIO</div><h2>Tu documentación,<br><span class="gold">siempre contigo.</span></h2><p>Una cartera elegante para guardar, consultar y organizar tus documentos importantes.</p></div><svg class="wallet-art" viewBox="0 0 100 90" fill="none"><path d="m17 27 42-20 29 17-43 23-28-20Z" fill="#f3d58e"/><path d="m17 27 28 20v34L17 61V27Z" fill="#b77b27"/><path d="m45 47 43-23v34L45 81V47Z" fill="#8c571e"/><path d="M8 39 50 18l39 21-43 24L8 39Z" fill="#c58a36" stroke="#f7d98d" stroke-width="2"/><path d="M8 39v29l38 18V63L8 39Z" fill="#9d6828"/><path d="m46 63 43-24v29L46 86V63Z" fill="#6f471f"/><path d="M67 51h22v14H67a7 7 0 0 1 0-14Z" fill="#f4d17d" stroke="#ffe8ad"/><circle cx="73" cy="58" r="2" fill="#70501f"/></svg></div><div class="hero-actions"><button class="primary" id="addMain">＋ Añadir documento</button><button class="secondary" id="allDocs">Ver mi cartera</button></div></section>
+<div class="section-head"><h3>Mis documentos</h3><span id="count">0 guardados</span></div>
+<div class="grid" id="categories"></div>
+<div class="section-head"><h3>Acceso rápido</h3><span>Organiza tu cartera</span></div>
+<div class="tools"><button class="tool" id="expiry"><b>◷</b>Caducidades</button><button class="tool" id="addPdf"><b>▤</b>Añadir PDF</button><button class="tool" id="searchBtn"><b>⌕</b>Buscar</button></div>
+<div class="privacy"><div class="lock">🔐</div><div><strong>Tu privacidad es lo primero</strong><p>Esta versión guarda los datos en este dispositivo. Los archivos y las fichas (nombres, categorías, notas y fechas) se cifran con AES-GCM en este dispositivo. Esta versión es experimental: utiliza solo documentos de prueba hasta completar las comprobaciones.</p></div></div>
+<footer>MI CARTERA DIGITAL · EDICIÓN STS-C · Tus archivos, cifrados en este dispositivo<br>Versión de desarrollo v13 · pruebas pendientes</footer>
+</div>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<script>
+const cats=[["DNI / NIE","🪪","Identidad"],["Carnet de conducir","🚘","Conducción"],["Pasaporte","🌍","Viajes"],["Tarjeta sanitaria","✚","Salud"],["Permiso de circulación","🚗","Vehículo"],["ITV del vehículo","✓","Vehículo"],["Seguro del coche","🛡","Vehículo"],["Documentación familiar","👨‍👩‍👧","Familia"],["Otros documentos","📁","Personal"]];
+let docs=[];
+const DB_NAME="MiCarteraSTSCDB_V5", DB_STORE="archivos";
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function putFile(key,blob){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(blob,key);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
+async function getFile(key){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readonly"),r=tx.objectStore(DB_STORE).get(key);r.onsuccess=()=>{db.close();resolve(r.result)};r.onerror=()=>{db.close();reject(r.error)}})}
+function previewMarkup(dataUrl){return `<div style="margin-top:10px;text-align:center"><img alt="Vista previa del documento corregido" src="${dataUrl}" style="max-width:100%;max-height:220px;object-fit:contain;border:1px solid #d9b86e;border-radius:12px;background:#fff;padding:5px"><div class="scan-tip">Vista previa del documento ya corregido</div></div>`}
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){let root=$("#categories");root.innerHTML=cats.map((c,i)=>`<button class="tile" data-cat="${i}"><span class="ico">${c[1]}</span><strong>${c[0]}</strong><small>${docs.filter(d=>d.cat===c[0]).length} documentos · ${c[2]}</small></button>`).join("");$("#count").textContent=docs.length+" guardados";root.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>openCategory(cats[+b.dataset.cat][0]));}
+function show(content){$("#sheet").innerHTML=content;$("#overlay").style.display="flex";$("#overlay").onclick=e=>{if(e.target.id==="overlay")hide()}}
+function hide(){$("#overlay").style.display="none"}
+let pendingScan=null, formDraft={}, scanImage=null, scanCorners=[], scanDrag=-1, scanCanvas=null, scanCtx=null, mediaPickerInProgress=false;
+function addForm(category="",pdf=false){
+ show(`<h2>Añadir a mi cartera</h2><p>Elige si el documento tiene una cara o dos. Cada fotografía se encuadra por separado y queda guardada en su lado correspondiente.</p>
+ <label>Tipo de documento</label><select id="catSelect">${cats.map(c=>`<option ${c[0]===category?"selected":""}>${c[0]}</option>`).join("")}</select>
+ <label>Nombre o descripción</label><input id="docName" placeholder="Ej. DNI principal">
+ <label>Fecha de caducidad (opcional)</label><input id="docDate" type="date">
+ <label>Caras del documento</label><select id="sideMode"><option value="1">Una cara</option><option value="2" ${["DNI / NIE","Carnet de conducir"].includes(category)?"selected":""}>Dos caras</option></select>
+ <div class="actions"><button class="primary" id="takeFront">📷 Fotografiar cara 1</button><button class="secondary" id="takeBack">📷 Fotografiar cara 2</button></div>
+ <input id="cameraInput" class="hidden" type="file" accept="image/*" capture="environment">
+ <input id="galleryInput" class="hidden" type="file" accept="image/*,application/pdf" multiple>
+ <div class="actions"><button class="secondary" id="choosePhoto">🖼 Galería / PDF</button></div>
+ <div id="selectedFiles" class="empty" style="margin-top:10px">Todavía no has fotografiado ninguna cara.</div>
+ <label>Notas (opcional)</label><textarea id="docNotes" rows="2" placeholder="Información adicional"></textarea>
+ <div class="actions"><button class="secondary" id="cancel">Cancelar</button><button class="primary" id="save">Guardar documento</button></div>
+ <p><b>DNI:</b> fotografía primero el anverso y después el reverso. <b>Carnet de conducir:</b> puedes guardar también el reverso. <b>Pasaporte:</b> añade las páginas que necesites. Cada imagen se corrige y se guarda por separado dentro de la misma ficha.</p>
+ <p>Versión experimental: los archivos y los datos de las fichas se cifran localmente. Usa solo documentos de prueba mientras verificamos el funcionamiento.</p>`);
+ pendingScan=[];
+ $("#cancel").onclick=hide;
+ const cam=$("#cameraInput");
+ $("#takeFront").onclick=()=>{formDraft.sideLabel="Cara 1";mediaPickerInProgress=true;cam.click()};
+ $("#takeBack").onclick=()=>{formDraft.sideLabel="Cara 2";mediaPickerInProgress=true;cam.click()};
+ $("#choosePhoto").onclick=()=>{mediaPickerInProgress=true;$("#galleryInput").click()};
+ cam.onchange=e=>{mediaPickerInProgress=false;let f=e.target.files[0];if(f){formDraft={...formDraft,cat:$("#catSelect").value,name:$("#docName").value,date:$("#docDate").value,notes:$("#docNotes").value,mode:$("#sideMode").value};openScanner(f)}cam.value=""};
+ $("#galleryInput").onchange=e=>{mediaPickerInProgress=false;let files=[...e.target.files];pendingScan=[...(pendingScan||[]),...files.map((f,i)=>({name:files.length>1?`Archivo ${i+1}`:f.name,type:f.type,file:f}))];updateSelectedFiles()};
+ $("#save").onclick=async()=>{let files=pendingScan||[];if(!files.length){alert("Primero fotografía o selecciona al menos una cara del documento.");return}let id=Date.now();let entry={id,cat:$("#catSelect").value,name:$("#docName").value||$("#catSelect").value,date:$("#docDate").value,notes:$("#docNotes").value,files:[]};try{for(let i=0;i<files.length;i++){let item=files[i],blob=item.data?await (await fetch(item.data)).blob():item.file;if(blob){let key=id+"_"+i;const encrypted=await vaultEncryptBlob(blob,vaultMasterKey);await putFile(key,encrypted);entry.files.push({key,name:item.name||`Cara ${i+1}`,type:blob.type||item.type||"application/octet-stream",encrypted:true})}}docs.push(entry);await vaultSaveDocs();hide();render()}catch(e){alert("No se pudo guardar el archivo en el teléfono. Comprueba el espacio disponible y vuelve a intentarlo.");}};
+}
+function updateSelectedFiles(){let el=$("#selectedFiles");if(!el)return;if(!pendingScan?.length){el.textContent="Todavía no has fotografiado ninguna cara.";return}el.innerHTML=`<div style="font-weight:800;color:#f2c66d;margin-bottom:8px">${pendingScan.length} imagen(es) preparadas</div>`+pendingScan.map((f,i)=>`<div style="padding:8px 0;border-top:1px solid #ffffff22"><b>${esc(f.name||`Cara ${i+1}`)}</b>${f.data?previewMarkup(f.data):""}</div>`).join("")}
+function openScanner(file){
+ const reader=new FileReader();
+ reader.onload=()=>{scanImage=new Image();scanImage.onload=()=>showScanner();scanImage.src=reader.result;};
+ reader.readAsDataURL(file);
+}
+function showScanner(){
+ show(`<h2>Encuadrar documento</h2><p>Ajusta manualmente las cuatro esquinas amarillas hasta que coincidan con el borde del documento. Después pulsa «Usar este encuadre».</p>
+ <div class="scanner-stage"><canvas id="scanCanvas"></canvas></div>
+ <p class="scan-tip" id="scanStatus">Modo manual: mueve las cuatro esquinas amarillas para encuadrar el documento.</p>
+ <div class="scan-actions"><button class="secondary" id="resetCorners">Mostrar foto completa</button><button class="secondary" id="applyCrop">✓ Usar este encuadre</button></div>
+ <div class="actions"><button class="secondary" id="backScan">Volver</button></div>`);
+ scanCanvas=$("#scanCanvas");scanCtx=scanCanvas.getContext("2d");
+ const maxW=1200, scale=Math.min(1,maxW/scanImage.naturalWidth);
+ scanCanvas.width=Math.round(scanImage.naturalWidth*scale);scanCanvas.height=Math.round(scanImage.naturalHeight*scale);
+ const reset=()=>{const m=Math.max(2,Math.min(scanCanvas.width,scanCanvas.height)*.012);scanCorners=[[m,m],[scanCanvas.width-m,m],[scanCanvas.width-m,scanCanvas.height-m],[m,scanCanvas.height-m]];drawScan();};
+ reset();
+ scanCanvas.onpointerdown=e=>{let p=canvasPoint(e);scanDrag=scanCorners.findIndex(c=>Math.hypot(c[0]-p[0],c[1]-p[1])<Math.max(56,scanCanvas.width/16));if(scanDrag>=0){scanCanvas.setPointerCapture(e.pointerId);e.preventDefault()}};
+ scanCanvas.onpointermove=e=>{if(scanDrag<0)return;let p=canvasPoint(e);scanCorners[scanDrag]=[Math.max(0,Math.min(scanCanvas.width,p[0])),Math.max(0,Math.min(scanCanvas.height,p[1]))];drawScan()};
+ scanCanvas.onpointerup=()=>scanDrag=-1;scanCanvas.onpointercancel=()=>scanDrag=-1;
+ $("#resetCorners").onclick=()=>{reset();$("#scanStatus").textContent="Fotografía completa. Ajusta las cuatro esquinas manualmente."};
+ $("#backScan").onclick=()=>addForm($("#catSelect")?.value||"");
+ $("#applyCrop").onclick=()=>{try{let corrected=perspectiveCrop(scanImage,scanCorners);pendingScan=[...(pendingScan||[]),{name:"documento-corregido.jpg",type:"image/jpeg",data:corrected}];$("#overlay").style.display="none";showAddAfterScan()}catch(err){alert("No se ha podido corregir esta foto. Ajusta de nuevo las cuatro esquinas.")}};
+}
+function showAddAfterScan(){
+ const retained=pendingScan;
+ addForm(formDraft.cat||"");
+ pendingScan=retained;
+ $("#docName").value=formDraft.name||"";
+ $("#docDate").value=formDraft.date||"";
+ $("#docNotes").value=formDraft.notes||"";
+ $("#sideMode").value=formDraft.mode||"1";
+ updateSelectedFiles();
+}
+function canvasPoint(e){let r=scanCanvas.getBoundingClientRect();return [(e.clientX-r.left)*scanCanvas.width/r.width,(e.clientY-r.top)*scanCanvas.height/r.height]}
+function drawScan(){
+ scanCtx.clearRect(0,0,scanCanvas.width,scanCanvas.height);scanCtx.drawImage(scanImage,0,0,scanCanvas.width,scanCanvas.height);
+ scanCtx.save();scanCtx.fillStyle="#06132666";scanCtx.fillRect(0,0,scanCanvas.width,scanCanvas.height);
+ scanCtx.globalCompositeOperation="destination-out";scanCtx.beginPath();scanCorners.forEach((p,i)=>i?scanCtx.lineTo(...p):scanCtx.moveTo(...p));scanCtx.closePath();scanCtx.fill();scanCtx.restore();
+ scanCtx.beginPath();scanCorners.forEach((p,i)=>i?scanCtx.lineTo(...p):scanCtx.moveTo(...p));scanCtx.closePath();scanCtx.strokeStyle="#ffd36e";scanCtx.lineWidth=Math.max(3,scanCanvas.width/250);scanCtx.stroke();
+ scanCorners.forEach((p,i)=>{scanCtx.beginPath();scanCtx.arc(p[0],p[1],Math.max(18,scanCanvas.width/32),0,Math.PI*2);scanCtx.fillStyle="#ffd36e";scanCtx.fill();scanCtx.strokeStyle="#152b47";scanCtx.lineWidth=4;scanCtx.stroke();scanCtx.fillStyle="#14243a";scanCtx.font="bold 16px sans-serif";scanCtx.textAlign="center";scanCtx.textBaseline="middle";scanCtx.fillText(String(i+1),p[0],p[1])});
+}
+function solveLinear(A,b){let n=b.length;for(let i=0;i<n;i++){let max=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[max][i]))max=j;[A[i],A[max]]=[A[max],A[i]];[b[i],b[max]]=[b[max],b[i]];let d=A[i][i];if(Math.abs(d)<1e-10)throw Error("No se puede corregir este encuadre");for(let k=i;k<n;k++)A[i][k]/=d;b[i]/=d;for(let j=0;j<n;j++)if(j!==i){let f=A[j][i];for(let k=i;k<n;k++)A[j][k]-=f*A[i][k];b[j]-=f*b[i]}}return b}
+function perspectiveCrop(img,src){
+ const [tl,tr,br,bl]=src;
+ // Estimar el tamaño del documento a partir de sus cuatro lados.
+ const w=(Math.hypot(tr[0]-tl[0],tr[1]-tl[1])+Math.hypot(br[0]-bl[0],br[1]-bl[1]))/2;
+ const h=(Math.hypot(bl[0]-tl[0],bl[1]-tl[1])+Math.hypot(br[0]-tr[0],br[1]-tr[1]))/2;
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<2||h<2)throw Error("Encuadre inválido");
+ // Reducir ambas dimensiones con el mismo factor: nunca se altera la proporción.
+ const scale=Math.min(1,1800/Math.max(w,h));
+ const outW=Math.max(2,Math.round(w*scale)),outH=Math.max(2,Math.round(h*scale));
+ const dst=[[0,0],[outW-1,0],[outW-1,outH-1],[0,outH-1]],A=[],b=[];
+ for(let i=0;i<4;i++){
+  const [x,y]=dst[i],[u,v]=src[i];
+  A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);
+  A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);
+ }
+ const H=solveLinear(A,b),canvas=document.createElement("canvas");
+ canvas.width=outW;canvas.height=outH;
+ const ctx=canvas.getContext("2d"),out=ctx.createImageData(outW,outH);
+ const tmp=document.createElement("canvas");tmp.width=img.naturalWidth;tmp.height=img.naturalHeight;
+ const tmpCtx=tmp.getContext("2d",{willReadFrequently:true});tmpCtx.drawImage(img,0,0);
+ const input=tmpCtx.getImageData(0,0,tmp.width,tmp.height),d=input.data,o=out.data;
+ const sxRatio=img.naturalWidth/scanCanvas.width,syRatio=img.naturalHeight/scanCanvas.height;
+ // Transformación inversa: cada píxel de salida consulta su posición en la foto original.
+ for(let y=0;y<outH;y++)for(let x=0;x<outW;x++){
+  const den=H[6]*x+H[7]*y+1;
+  const sx=((H[0]*x+H[1]*y+H[2])/den)*sxRatio;
+  const sy=((H[3]*x+H[4]*y+H[5])/den)*syRatio;
+  const oi=(y*outW+x)*4;
+  if(Number.isFinite(sx)&&Number.isFinite(sy)&&sx>=0&&sy>=0&&sx<tmp.width-1&&sy<tmp.height-1){
+   const x0=Math.floor(sx),y0=Math.floor(sy),fx=sx-x0,fy=sy-y0;
+   const i00=(y0*tmp.width+x0)*4,i10=i00+4,i01=i00+tmp.width*4,i11=i01+4;
+   for(let c=0;c<3;c++){
+    const a=d[i00+c]*(1-fx)+d[i10+c]*fx;
+    const b0=d[i01+c]*(1-fx)+d[i11+c]*fx;
+    o[oi+c]=Math.round(a*(1-fy)+b0*fy);
+   }
+   o[oi+3]=255;
+  }else{o[oi]=o[oi+1]=o[oi+2]=255;o[oi+3]=255}
+ }
+ ctx.putImageData(out,0,0);
+ return canvas.toDataURL("image/jpeg",.92);
+}
+function editDocument(id,cat){
+ const d=docs.find(x=>x.id===id);if(!d)return;
+ show(`<h2>Editar documento</h2><p>Modifica los datos sin volver a fotografiar ni cargar las caras guardadas.</p>
+ <label>Tipo de documento</label><select id="editCat">${cats.map(c=>`<option ${c[0]===d.cat?"selected":""}>${c[0]}</option>`).join("")}</select>
+ <label>Nombre o descripción</label><input id="editName" value="${esc(d.name||"")}">
+ <label>Fecha de caducidad</label><input id="editDate" type="date" value="${esc(d.date||"")}">
+ <label>Notas</label><textarea id="editNotes" rows="3">${esc(d.notes||"")}</textarea>
+ <p>${(d.files||[]).length} archivo(s) guardado(s). Las fotografías y PDF no se modificarán.</p>
+ <div class="actions"><button class="secondary" id="editCancel">Cancelar</button><button class="primary" id="editSave">Guardar cambios</button></div>`);
+ $("#editCancel").onclick=()=>openCategory(cat);
+ $("#editSave").onclick=async()=>{
+  d.cat=$("#editCat").value;d.name=$("#editName").value.trim()||d.cat;
+  d.date=$("#editDate").value;d.notes=$("#editNotes").value;
+  await vaultSaveDocs();render();openCategory(d.cat);
+ };
+}
+function openCategory(cat){let list=docs.filter(d=>d.cat===cat);show(`<h2>${esc(cat)}</h2><p>Documentos guardados en esta categoría. Toca «Abrir» para ver la fotografía o el PDF.</p>${list.length?`<div class="doc-list">${list.map(d=>`<div class="doc"><div style="flex:1"><strong>${esc(d.name)}</strong><small>${d.date?"Caduca: "+esc(d.date):"Sin fecha de caducidad"} · ${(d.files||[]).length} archivo(s)</small>${(d.files||[]).map(f=>`<button class="secondary" style="margin:8px 6px 0 0;padding:7px 10px;font-size:11px" data-open="${esc(f.key||"")}" data-mime="${esc(f.type||"application/octet-stream")}">Abrir ${esc(f.name||"archivo")}</button>`).join("")}</div><div style="display:flex;gap:6px;align-items:center"><button class="secondary" data-edit="${d.id}" style="padding:7px 10px;font-size:11px">Editar</button><button class="round" data-del="${d.id}">×</button></div></div>`).join("")}</div>`:`<div class="empty">Todavía no has añadido documentos aquí.</div>`}<div class="actions"><button class="secondary" id="close">Cerrar</button><button class="primary" id="addCat">＋ Añadir</button></div>`);$("#close").onclick=hide;$("#addCat").onclick=()=>addForm(cat);$("#sheet").querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{try{let record=await getFile(b.dataset.open);if(!record){alert("No se encuentra el archivo guardado. Vuelve a añadirlo.");return}let blob=await vaultDecryptBlob(record,vaultMasterKey,b.dataset.mime||"application/octet-stream");let url=URL.createObjectURL(blob);show(`<h2>Documento</h2><div style="background:#fff;border-radius:12px;padding:8px;text-align:center;max-height:65vh;overflow:auto">${blob.type.startsWith("image/")?`<img src="${url}" style="max-width:100%;height:auto">`:blob.type==="application/pdf"?`<iframe src="${url}" style="width:100%;height:60vh;border:0"></iframe>`:`<p>Este tipo de archivo no se puede previsualizar aquí.</p>`}</div><div class="actions"><button class="primary" id="backDoc">Volver a documentos</button></div>`);$("#backDoc").onclick=()=>openCategory(cat)}catch(e){alert("No se pudo abrir el documento en este navegador.")}});$("#sheet").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editDocument(+b.dataset.edit,cat));$("#sheet").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{docs=docs.filter(d=>d.id!==+b.dataset.del);await vaultSaveDocs();openCategory(cat);render()})}
+function all(){show(`<h2>Mi cartera</h2><p>Todos tus documentos en un solo lugar. Pulsa sobre uno para abrir su categoría.</p>${docs.length?`<div class="doc-list">${docs.slice().sort((a,b)=>a.name.localeCompare(b.name,"es")).map(d=>`<button class="doc" data-goto="${esc(d.cat)}" style="width:100%;text-align:left;color:inherit"><div><strong>${esc(d.name)}</strong><small>${esc(d.cat)} · ${d.date?("Caduca: "+esc(d.date)):"Sin fecha de caducidad"} · ${(d.files||[]).length} archivo(s)</small></div><span aria-hidden="true">›</span></button>`).join("")}</div>`:`<div class="empty">Tu cartera está preparada. Añade tu primer documento para empezar.</div>`}<div class="actions"><button class="secondary" id="close">Cerrar</button><button class="primary" id="add">＋ Añadir</button></div>`);$("#close").onclick=hide;$("#add").onclick=()=>addForm();$("#sheet").querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>openCategory(b.dataset.goto))}
+$("#addMain").onclick=()=>addForm();$("#allDocs").onclick=all;$("#settings").onclick=()=>show(`<h2>Seguridad de la cartera</h2>
+<p>Como todavía puedes entrar con tu PIN actual, puedes renovar desde dentro la clave de recuperación y cambiar el PIN sin depender de la recuperación que está fallando.</p>
+<label>PIN actual</label><input id="secCurrentPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN actual">
+<label>Nuevo PIN (4 cifras)</label><input id="secNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN">
+<label>Repite el nuevo PIN</label><input id="secConfirmPin" type="password" inputmode="numeric" maxlength="4" placeholder="Repite el nuevo PIN">
+<p id="secError" style="color:#ffb4a9;min-height:18px"></p>
+<div class="actions"><button class="secondary" id="close">Cancelar</button><button class="primary" id="rotateSecurity">Cambiar PIN y clave</button></div>`);
+$("#close").onclick=hide;
+$("#rotateSecurity").onclick=async()=>{
+ const err=$("#secError"),current=$("#secCurrentPin").value,nextPin=$("#secNewPin").value,confirm=$("#secConfirmPin").value;
+ try{
+  if(!/^\d{4}$/.test(current)){err.textContent="Introduce el PIN actual de cuatro cifras.";return}
+  if(!/^\d{4}$/.test(nextPin)||nextPin!==confirm){err.textContent="El nuevo PIN debe tener cuatro cifras y coincidir.";return}
+  const meta=JSON.parse(localStorage.getItem(PIN_META_KEY)||"{}");
+  if(await pinDigest(current,meta.salt)!==meta.hash){err.textContent="El PIN actual no coincide. No se ha cambiado nada.";return}
+  if(!vaultMasterKey){err.textContent="La cartera no está desbloqueada. Vuelve a entrar con tu PIN actual.";return}
+  const freshKey=randomRecoveryKey();
+  const updated={...meta};
+  updated.pinWrap=await vaultWrapMasterKey(vaultMasterKey,nextPin);
+  updated.recoveryWrap=await vaultWrapMasterKey(vaultMasterKey,freshKey);
+  updated.salt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  updated.hash=await pinDigest(nextPin,updated.salt);
+  updated.recoverySalt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  updated.recoveryHash=await pinDigest(freshKey,updated.recoverySalt);
+  updated.recoveryLength=8;
+  // Verify both new wrappers before committing any change.
+  await vaultUnwrapMasterKey(updated.pinWrap,nextPin);
+  await vaultUnwrapMasterKey(updated.recoveryWrap,freshKey);
+  localStorage.setItem(PIN_META_KEY,JSON.stringify(updated));
+  localStorage.removeItem(PIN_GUARD_KEY);
+  localStorage.removeItem(RECOVERY_GUARD_KEY);
+  pendingRecoveryKey=freshKey;pendingRecoveryRotation=true;
+  hide();
+  document.getElementById("recoveryCode").textContent=freshKey;
+  document.getElementById("pinTitle").textContent="Guarda tu nueva clave";
+  document.getElementById("pinIntro").textContent="PIN y clave actualizados. Guarda esta nueva clave de recuperación de 8 números en un lugar seguro.";
+  document.getElementById("recoveryPanel").style.display="none";
+  document.getElementById("recoverySetup").style.display="block";
+  document.getElementById("savedRecovery").textContent="Ya he guardado la nueva clave · Continuar";
+  pinGate.style.display="flex";
+ }catch(e){err.textContent="No se ha cambiado nada. Error al preparar las nuevas claves: "+(e&&e.message?e.message:"error desconocido")}
+};
+$("#addPdf").onclick=()=>addForm("",true);$("#searchBtn").onclick=()=>{show(`<h2>Buscar documentos</h2><input id="q" placeholder="Escribe para buscar…"><div class="doc-list search" id="results"></div><div class="actions"><button class="secondary" id="close">Cerrar</button></div>`);$("#close").onclick=hide;const updateResults=()=>{$("#results").innerHTML=docs.filter(d=>(d.name+" "+d.cat).toLowerCase().includes($("#q").value.toLowerCase())).map(d=>`<button class="doc" data-result="${esc(d.cat)}" style="width:100%;text-align:left;color:inherit"><div><strong>${esc(d.name)}</strong><small>${esc(d.cat)}</small></div><span aria-hidden="true">›</span></button>`).join("")||'<div class="empty">No se encontraron documentos.</div>';$("#results").querySelectorAll("[data-result]").forEach(b=>b.onclick=()=>openCategory(b.dataset.result))};$("#q").oninput=updateResults;updateResults()};
+$("#expiry").onclick=()=>{
+ const today=new Date();today.setHours(0,0,0,0);
+ const dated=docs.filter(d=>d.date).map(d=>{const due=new Date(d.date+"T00:00:00");const days=Math.round((due-today)/86400000);return {...d,days}}).sort((a,b)=>a.days-b.days);
+ const status=d=>d.days<0?`Vencido hace ${Math.abs(d.days)} día(s)`:d.days===0?"Vence hoy":d.days<=30?`Vence en ${d.days} día(s)`:"En vigor";
+ const color=d=>d.days<0?"#b42318":d.days<=30?"#b54708":"#237a4b";
+ show(`<h2>Caducidades</h2><p>Revisa los documentos que necesitan renovación. Los avisos se calculan según la fecha de hoy cuando abres esta pantalla.</p>
+ ${dated.length?`<div class="doc-list">${dated.map(d=>`<button class="doc" data-expiry="${esc(d.cat)}" style="width:100%;text-align:left;color:inherit"><div style="flex:1"><strong>${esc(d.name)}</strong><small>${esc(d.cat)} · ${new Date(d.date+"T00:00:00").toLocaleDateString("es-ES")}</small><small style="font-weight:700;color:${color(d)}">${status(d)}</small></div><span aria-hidden="true">›</span></button>`).join("")}</div>`:`<div class="empty">Aún no has indicado fechas de caducidad. Puedes añadirlas al crear cada documento.</div>`}
+ <div class="actions"><button class="primary" id="close">Cerrar</button></div>`);
+ $("#close").onclick=hide;$("#sheet").querySelectorAll("[data-expiry]").forEach(b=>b.onclick=()=>openCategory(b.dataset.expiry));
+};
+
+// Capa criptográfica preparada para la siguiente fase. Aún no se activa sobre los documentos
+// existentes: primero se conectará al flujo de PIN/recuperación y a la migración transaccional.
+const VAULT_CRYPTO_VERSION=1;
+let vaultMasterKey=null;
+function vaultCryptoAvailable(){return !!(window.crypto&&crypto.subtle&&window.isSecureContext)}
+const vaultTextEncoder=new TextEncoder();
+function vaultBytesToB64(bytes){let bin="";new Uint8Array(bytes).forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+function vaultB64ToBytes(value){const bin=atob(value);return Uint8Array.from(bin,c=>c.charCodeAt(0))}
+async function vaultDeriveWrappingKey(secret,saltBytes){const material=await crypto.subtle.importKey("raw",vaultTextEncoder.encode(secret),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:saltBytes,iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function vaultCreateMasterKey(){return crypto.subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"])}
+async function vaultExportMasterKey(masterKey){return new Uint8Array(await crypto.subtle.exportKey("raw",masterKey))}
+async function vaultImportMasterKey(rawBytes){return crypto.subtle.importKey("raw",rawBytes,{name:"AES-GCM"},false,["encrypt","decrypt"])}
+async function vaultWrapMasterKey(masterKey,secret){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),wrappingKey=await vaultDeriveWrappingKey(secret,salt),raw=await vaultExportMasterKey(masterKey),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},wrappingKey,raw);return {v:VAULT_CRYPTO_VERSION,salt:vaultBytesToB64(salt),iv:vaultBytesToB64(iv),cipher:vaultBytesToB64(cipher)}}
+async function vaultUnwrapMasterKey(wrapped,secret){if(!wrapped||wrapped.v!==VAULT_CRYPTO_VERSION)throw new Error("Formato de llave no compatible");const salt=vaultB64ToBytes(wrapped.salt),iv=vaultB64ToBytes(wrapped.iv),cipher=vaultB64ToBytes(wrapped.cipher),wrappingKey=await vaultDeriveWrappingKey(secret,salt),raw=await crypto.subtle.decrypt({name:"AES-GCM",iv},wrappingKey,cipher);return vaultImportMasterKey(raw)}
+async function vaultEncryptBlob(blob,masterKey){const iv=crypto.getRandomValues(new Uint8Array(12)),plain=await blob.arrayBuffer(),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},masterKey,plain);return {v:2,iv:vaultBytesToB64(iv),cipher:new Blob([cipher],{type:"application/octet-stream"})}}
+async function vaultDecryptBlob(record,masterKey,mimeType="application/octet-stream"){if(!record||record.v!==2)throw new Error("Archivo cifrado no compatible");const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:vaultB64ToBytes(record.iv)},masterKey,await record.cipher.arrayBuffer());return new Blob([plain],{type:mimeType})}
+async function vaultInitialize(pin,recoveryKey,meta){if(!vaultCryptoAvailable())throw new Error("El navegador necesita abrir esta cartera desde una dirección HTTPS para activar el cifrado.");const master=await vaultCreateMasterKey();meta.pinWrap=await vaultWrapMasterKey(master,pin);meta.recoveryWrap=await vaultWrapMasterKey(master,recoveryKey);vaultMasterKey=master;return meta}
+async function vaultUnlockWithPin(pin,meta){if(!vaultCryptoAvailable())throw new Error("El cifrado requiere un navegador compatible y una dirección HTTPS.");if(!meta.pinWrap)throw new Error("Falta la llave cifrada de la cartera.");vaultMasterKey=await vaultUnwrapMasterKey(meta.pinWrap,pin)}
+async function vaultRecoverWithKey(key,newPin,meta){if(!vaultCryptoAvailable())throw new Error("El cifrado requiere un navegador compatible y una dirección HTTPS.");if(!meta.recoveryWrap)throw new Error("No existe una llave de recuperación cifrada.");const master=await vaultUnwrapMasterKey(meta.recoveryWrap,key);meta.pinWrap=await vaultWrapMasterKey(master,newPin);vaultMasterKey=master;return meta}
+
+// Fichas completas cifradas con la misma llave maestra que protege los archivos.
+const VAULT_DOCS_KEY="mcd_stsc_v5_docs_cipher";
+async function vaultEncryptText(text,masterKey){const iv=crypto.getRandomValues(new Uint8Array(12));const bytes=new TextEncoder().encode(text);const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},masterKey,bytes);return {v:1,iv:vaultBytesToB64(iv),cipher:vaultBytesToB64(cipher)}}
+async function vaultDecryptText(record,masterKey){if(!record||record.v!==1)throw new Error("Datos cifrados no compatibles");const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:vaultB64ToBytes(record.iv)},masterKey,vaultB64ToBytes(record.cipher));return new TextDecoder().decode(plain)}
+async function vaultSaveDocs(){if(!vaultMasterKey)throw new Error("La cartera está bloqueada");const encrypted=await vaultEncryptText(JSON.stringify(docs),vaultMasterKey);localStorage.setItem(VAULT_DOCS_KEY,JSON.stringify(encrypted))}
+async function vaultLoadDocs(){if(!vaultMasterKey)throw new Error("La cartera está bloqueada");const stored=localStorage.getItem(VAULT_DOCS_KEY);if(stored){docs=JSON.parse(await vaultDecryptText(JSON.parse(stored),vaultMasterKey));return}docs=[];await vaultSaveDocs()}
+
+// Bloqueo local por PIN y recuperación mediante clave personal.
+// El PIN abre la llave maestra; los archivos y fichas se descifran solo tras el desbloqueo.
+const PIN_META_KEY="mcd_stsc_v5_pin_meta";
+const PIN_GUARD_KEY="mcd_stsc_v8_pin_guard";
+function readPinGuard(){try{const g=JSON.parse(localStorage.getItem(PIN_GUARD_KEY)||"null");return g&&Number.isFinite(g.fails)&&Number.isFinite(g.until)?g:{fails:0,until:0}}catch(e){return {fails:0,until:0}}}
+function writePinGuard(g){localStorage.setItem(PIN_GUARD_KEY,JSON.stringify(g))}
+
+const pinGate=document.getElementById("pinGate"), pinInput=document.getElementById("pinInput"), pinConfirm=document.getElementById("pinConfirm"), pinError=document.getElementById("pinError");
+let pinUnlocked=false, pinLastActivity=Date.now(), pinFailCount=0, pinWaitUntil=0, pendingRecoveryKey="", pendingPinMeta=null, pendingRecoveryRotation=false;
+const pinBytesToHex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+async function pinDigest(secret,saltHex){const salt=new Uint8Array(saltHex.match(/.{2}/g).map(x=>parseInt(x,16)));const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},material,256);return pinBytesToHex(bits)}
+function randomRecoveryKey(){let out="";while(out.length<8){const b=crypto.getRandomValues(new Uint8Array(16));for(const x of b){if(x<250){out+=String(x%10);if(out.length===8)break}}}return out}
+function setPinUI(mode){document.getElementById("recoverySetup").style.display="none";document.getElementById("recoveryPanel").style.display="none";document.getElementById("pinSubmit").style.display="block";document.getElementById("showRecovery").style.display=mode==="locked"?"inline-block":"none";pinInput.style.display="block";pinConfirm.style.display=mode==="setup"?"block":"none"}
+function pinShow(mode){pinUnlocked=false;pinGate.style.display="flex";pinInput.value="";pinConfirm.value="";pinError.textContent="";const exists=!!localStorage.getItem(PIN_META_KEY);setPinUI(exists?"locked":"setup");document.getElementById("pinTitle").textContent=mode==="locked"?"Cartera bloqueada":exists?"Desbloquear cartera":"Protege tu cartera";document.getElementById("pinIntro").textContent=exists?"Introduce tu PIN de cuatro cifras.":"Crea un PIN de cuatro cifras. Guarda la clave de recuperación que aparecerá después.";document.getElementById("pinSubmit").textContent=exists?"Entrar":"Crear PIN";setTimeout(()=>pinInput.focus(),80)}
+async function pinSubmit(){
+ const pin=pinInput.value,confirm=pinConfirm.value,metaRaw=localStorage.getItem(PIN_META_KEY);
+ if(!/^\d{4}$/.test(pin)){pinError.textContent="Introduce exactamente cuatro números.";return}
+ if(!metaRaw){
+  if(pin!==confirm){pinError.textContent="Los dos PIN no coinciden.";return}
+  const salt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16))),hash=await pinDigest(pin,salt),recoveryKey=randomRecoveryKey(),recoverySalt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16))),recoveryHash=await pinDigest(recoveryKey,recoverySalt);
+  pendingPinMeta={salt,hash,recoverySalt,recoveryHash,version:2};pendingRecoveryKey=recoveryKey;
+  pinInput.style.display="none";pinConfirm.style.display="none";document.getElementById("pinSubmit").style.display="none";document.getElementById("showRecovery").style.display="none";
+  document.getElementById("pinTitle").textContent="Guarda tu clave";document.getElementById("pinIntro").textContent="Esta clave solo se muestra ahora. Son 8 números en un único bloque. Guárdala antes de continuar.";
+  document.getElementById("recoveryCode").textContent=recoveryKey;document.getElementById("recoverySetup").style.display="block";return;
+ }
+ const guard=readPinGuard(),now=Date.now();
+ if(guard.until>now){const seconds=Math.ceil((guard.until-now)/1000);pinError.textContent=`Cartera bloqueada por seguridad. Espera ${seconds} segundos antes de volver a intentarlo.`;return}
+ if(guard.until&&guard.until<=now){guard.fails=0;guard.until=0;writePinGuard(guard)}
+ const meta=JSON.parse(metaRaw),hash=await pinDigest(pin,meta.salt);
+ if(hash===meta.hash){
+  try{await vaultUnlockWithPin(pin,meta);writePinGuard({fails:0,until:0});pinFailCount=0;pinWaitUntil=0;await pinUnlock()}
+  catch(e){pinError.textContent=e.message||"No se pudo desbloquear el cifrado."}
+ }else{
+  guard.fails++;pinFailCount=guard.fails;
+  if(guard.fails>=3){guard.fails=3;guard.until=Date.now()+30000;writePinGuard(guard);pinInput.value="";pinError.textContent="Tres PIN incorrectos. La cartera queda bloqueada durante 30 segundos. El PIN correcto tampoco funcionará hasta que termine la espera."}
+  else{writePinGuard(guard);pinError.textContent=`PIN incorrecto. Te quedan ${3-guard.fails} intentos antes del bloqueo.`}
+ }
+}
+async function pinUnlock(){await vaultLoadDocs();pinUnlocked=true;pinLastActivity=Date.now();pinGate.style.display="none";render()}
+function pinLock(){if(pinUnlocked)pinShow("locked")}
+document.getElementById("pinSubmit").addEventListener("click",pinSubmit);
+[pinInput,pinConfirm].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter")pinSubmit()}));
+document.getElementById("copyRecovery").onclick=async()=>{try{await navigator.clipboard.writeText(pendingRecoveryKey);pinError.textContent="Clave copiada. Guárdala también fuera del móvil."}catch(e){pinError.textContent="No se pudo copiar. Anótala manualmente."}};
+document.getElementById("savedRecovery").onclick=async()=>{try{if(pendingRecoveryRotation){pendingRecoveryRotation=false;pendingRecoveryKey="";document.getElementById("recoverySetup").style.display="none";await pinUnlock();return}const meta=pendingPinMeta;if(!meta)throw new Error("La configuración ha caducado. Vuelve a crear tu PIN.");await vaultInitialize(pinInput.value||pinConfirm.value,pendingRecoveryKey,meta);await vaultLoadDocs();localStorage.setItem(PIN_META_KEY,JSON.stringify(meta));localStorage.removeItem(PIN_GUARD_KEY);pendingRecoveryKey="";document.getElementById("recoverySetup").style.display="none";await pinUnlock()}catch(e){pinError.textContent=e.message||"No se pudo activar el cifrado. Abre la cartera desde HTTPS."}};
+document.getElementById("showRecovery").onclick=()=>{pinInput.style.display="none";pinConfirm.style.display="none";document.getElementById("pinSubmit").style.display="none";document.getElementById("showRecovery").style.display="none";document.getElementById("recoveryPanel").style.display="block";document.getElementById("pinTitle").textContent="Recuperar cartera";document.getElementById("pinIntro").textContent="Usa tu clave personal para restablecer el PIN.";pinError.textContent=""};
+document.getElementById("cancelRecovery").onclick=()=>pinShow("locked");
+const recoveryInput=document.getElementById("recoveryInput"),recoveryLength=document.getElementById("recoveryLength");
+function normalizedRecoveryInput(){return recoveryInput.value.toUpperCase().replace(/[\s-]/g,"")}
+function updateRecoveryLength(){const n=normalizedRecoveryInput().length;recoveryLength.textContent=`${n} caracteres introducidos`;recoveryLength.style.color=(n===8||n===24||n===48)?"#8ee0b0":"#b6c6dc"}
+recoveryInput.addEventListener("input",updateRecoveryLength);
+document.getElementById("clearRecovery").onclick=()=>{recoveryInput.value="";updateRecoveryLength();recoveryInput.focus()};
+document.getElementById("pasteRecovery").onclick=async()=>{try{if(!navigator.clipboard?.readText)throw new Error("No disponible");const value=await navigator.clipboard.readText();if(!value)throw new Error("Vacío");recoveryInput.value=value.trim();updateRecoveryLength();recoveryInput.focus();pinError.textContent="Clave pegada. Comprueba que indique 8, 24 o 48 caracteres."}catch(e){pinError.textContent="No se pudo leer el portapapeles automáticamente. Mantén pulsado dentro del campo y elige «Pegar».";recoveryInput.focus()}};
+
+// Limitación local: el contador persiste entre aperturas normales, pero borrar los datos del navegador puede reiniciarlo.
+const RECOVERY_GUARD_KEY="mcd_stsc_v12_recovery_guard";
+function recoveryGuard(){try{return JSON.parse(localStorage.getItem(RECOVERY_GUARD_KEY))||{fails:0,stage:0,until:0}}catch(e){return {fails:0,stage:0,until:0}}}
+function recoveryWaitMessage(until){const secs=Math.max(1,Math.ceil((until-Date.now())/1000));const mins=Math.ceil(secs/60);return mins>1?`Demasiados intentos. Vuelve a probar dentro de ${mins} minutos.`:`Demasiados intentos. Vuelve a probar dentro de ${secs} segundos.`}
+document.getElementById("recoverSubmit").onclick=async()=>{const guard=recoveryGuard();if(Date.now()<guard.until){pinError.textContent=recoveryWaitMessage(guard.until);return}const key=normalizedRecoveryInput(),p=document.getElementById("newPin").value,c=document.getElementById("newPinConfirm").value;const meta=JSON.parse(localStorage.getItem(PIN_META_KEY)||"{}");if(!meta.recoverySalt||!meta.recoveryHash){pinError.textContent="Esta cartera no tiene clave de recuperación configurada.";return}if(!/^(?:[0-9]{8}|[0-9A-F]{24}|[0-9A-F]{48})$/.test(key)){pinError.textContent=`La clave nueva debe tener 8 números; las antiguas pueden tener 24 o 48 caracteres. Has introducido ${key.length}.`;return}if(!/^\d{4}$/.test(p)||p!==c){pinError.textContent="El nuevo PIN debe tener cuatro cifras y coincidir.";return}const digest=await pinDigest(key,meta.recoverySalt);if(digest!==meta.recoveryHash){guard.fails++;if(guard.fails>=3){guard.fails=3;guard.stage++;const waitMs=guard.stage===1?5*60*1000:guard.stage===2?15*60*1000:60*60*1000;guard.until=Date.now()+waitMs;pinError.textContent=recoveryWaitMessage(guard.until)}else{pinError.textContent=`Clave incorrecta. Te quedan ${3-guard.fails} intentos antes del bloqueo.`}localStorage.setItem(RECOVERY_GUARD_KEY,JSON.stringify(guard));return}try{const master=await vaultUnwrapMasterKey(meta.recoveryWrap,key);const newRecovery=randomRecoveryKey();const next={...meta};next.pinWrap=await vaultWrapMasterKey(master,p);next.recoveryWrap=await vaultWrapMasterKey(master,newRecovery);next.salt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));next.hash=await pinDigest(p,next.salt);next.recoverySalt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));next.recoveryHash=await pinDigest(newRecovery,next.recoverySalt);next.recoveryLength=8;await vaultUnwrapMasterKey(next.pinWrap,p);vaultMasterKey=master;localStorage.setItem(PIN_META_KEY,JSON.stringify(next));localStorage.removeItem(RECOVERY_GUARD_KEY);pendingRecoveryKey=newRecovery;pendingRecoveryRotation=true;document.getElementById("recoveryPanel").style.display="none";document.getElementById("recoveryCode").textContent=newRecovery;document.getElementById("pinTitle").textContent="Guarda tu nueva clave";document.getElementById("pinIntro").textContent="PIN actualizado. La clave antigua queda sustituida. Guarda esta nueva clave de 8 caracteres antes de continuar.";document.getElementById("recoverySetup").style.display="block";document.getElementById("savedRecovery").textContent="Ya he guardado la nueva clave · Entrar";document.getElementById("copyRecovery").onclick=async()=>{try{await navigator.clipboard.writeText(pendingRecoveryKey);pinError.textContent="Nueva clave copiada. Guárdala también fuera del móvil."}catch(e){pinError.textContent="No se pudo copiar. Utiliza una captura o anótala en un lugar seguro."}};pinError.textContent="PIN nuevo comprobado. Guarda la nueva clave de recuperación."}catch(e){pinError.textContent="La clave coincide, pero no se pudo abrir la llave cifrada de recuperación: "+(e&&e.message?e.message:"error desconocido")+". No se ha cambiado el PIN ni se han tocado los documentos. Como el PIN anterior todavía funciona, entra con él y usa Ajustes → Seguridad para renovar ambas claves."}};
+["click","touchstart","keydown"].forEach(evt=>document.addEventListener(evt,()=>{if(pinUnlocked)pinLastActivity=Date.now()},{passive:true}));document.addEventListener("visibilitychange",()=>{if(document.hidden&&!mediaPickerInProgress)pinLock()});
+window.addEventListener("focus",()=>{if(mediaPickerInProgress){setTimeout(()=>{if(mediaPickerInProgress){mediaPickerInProgress=false;pinLastActivity=Date.now()}},1200)}});
+setInterval(()=>{if(pinUnlocked&&Date.now()-pinLastActivity>120000&&!mediaPickerInProgress)pinLock()},5000);pinShow("start");
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
