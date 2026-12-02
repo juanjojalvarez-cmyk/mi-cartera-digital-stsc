@@ -37,7 +37,7 @@ footer{text-align:center;color:#8195b2;font-size:10px;padding:22px 8px 10px}.ove
 </head>
 <body>
 
-<div id="pinGate">
+<div id="pinGate" style="display:none">
  <div class="pin-card">
   <div class="pin-logo">🔐</div>
   <h2 id="pinTitle">Protege tu cartera</h2>
@@ -59,8 +59,8 @@ footer{text-align:center;color:#8195b2;font-size:10px;padding:22px 8px 10px}.ove
 <div class="grid" id="categories"></div>
 <div class="section-head"><h3>Acceso rápido</h3><span>Organiza tu cartera</span></div>
 <div class="tools"><button class="tool" id="expiry"><b>◷</b>Caducidades</button><button class="tool" id="addPdf"><b>▤</b>Añadir PDF</button><button class="tool" id="searchBtn"><b>⌕</b>Buscar</button></div>
-<div class="privacy"><div class="lock">🔐</div><div><strong>Tu privacidad es lo primero</strong><p>Esta versión guarda los datos en este dispositivo. Los archivos y las fichas (nombres, categorías, notas y fechas) se cifran con AES-GCM en este dispositivo. Esta versión es experimental: utiliza solo documentos de prueba hasta completar las comprobaciones.</p></div></div>
-<footer>MI CARTERA DIGITAL · EDICIÓN STS-C · Tus archivos, cifrados en este dispositivo<br>Versión de desarrollo v13 · pruebas pendientes</footer>
+<div class="privacy"><div class="lock">🔐</div><div><strong>Tu privacidad es lo primero</strong><p>Esta versión guarda los datos en este dispositivo. Los documentos se guardan únicamente en este dispositivo. El acceso depende del bloqueo de pantalla de tu móvil. No hay un PIN adicional en la aplicación.</p></div></div>
+<footer>MI CARTERA DIGITAL · EDICIÓN STS-C · Tus archivos, guardados en este dispositivo<br>Versión 14 · acceso sencillo sin PIN</footer>
 </div>
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 <script>
@@ -99,7 +99,7 @@ function addForm(category="",pdf=false){
  $("#choosePhoto").onclick=()=>{mediaPickerInProgress=true;$("#galleryInput").click()};
  cam.onchange=e=>{mediaPickerInProgress=false;let f=e.target.files[0];if(f){formDraft={...formDraft,cat:$("#catSelect").value,name:$("#docName").value,date:$("#docDate").value,notes:$("#docNotes").value,mode:$("#sideMode").value};openScanner(f)}cam.value=""};
  $("#galleryInput").onchange=e=>{mediaPickerInProgress=false;let files=[...e.target.files];pendingScan=[...(pendingScan||[]),...files.map((f,i)=>({name:files.length>1?`Archivo ${i+1}`:f.name,type:f.type,file:f}))];updateSelectedFiles()};
- $("#save").onclick=async()=>{let files=pendingScan||[];if(!files.length){alert("Primero fotografía o selecciona al menos una cara del documento.");return}let id=Date.now();let entry={id,cat:$("#catSelect").value,name:$("#docName").value||$("#catSelect").value,date:$("#docDate").value,notes:$("#docNotes").value,files:[]};try{for(let i=0;i<files.length;i++){let item=files[i],blob=item.data?await (await fetch(item.data)).blob():item.file;if(blob){let key=id+"_"+i;const encrypted=await vaultEncryptBlob(blob,vaultMasterKey);await putFile(key,encrypted);entry.files.push({key,name:item.name||`Cara ${i+1}`,type:blob.type||item.type||"application/octet-stream",encrypted:true})}}docs.push(entry);await vaultSaveDocs();hide();render()}catch(e){alert("No se pudo guardar el archivo en el teléfono. Comprueba el espacio disponible y vuelve a intentarlo.");}};
+ $("#save").onclick=async()=>{let files=pendingScan||[];if(!files.length){alert("Primero fotografía o selecciona al menos una cara del documento.");return}let id=Date.now();let entry={id,cat:$("#catSelect").value,name:$("#docName").value||$("#catSelect").value,date:$("#docDate").value,notes:$("#docNotes").value,files:[]};try{for(let i=0;i<files.length;i++){let item=files[i],blob=item.data?await (await fetch(item.data)).blob():item.file;if(blob){let key=id+"_"+i;await putFile(key,blob);entry.files.push({key,name:item.name||`Cara ${i+1}`,type:blob.type||item.type||"application/octet-stream",encrypted:false})}}docs.push(entry);await vaultSaveDocs();hide();render()}catch(e){alert("No se pudo guardar el archivo en el teléfono. Comprueba el espacio disponible y vuelve a intentarlo.");}};
 }
 function updateSelectedFiles(){let el=$("#selectedFiles");if(!el)return;if(!pendingScan?.length){el.textContent="Todavía no has fotografiado ninguna cara.";return}el.innerHTML=`<div style="font-weight:800;color:#f2c66d;margin-bottom:8px">${pendingScan.length} imagen(es) preparadas</div>`+pendingScan.map((f,i)=>`<div style="padding:8px 0;border-top:1px solid #ffffff22"><b>${esc(f.name||`Cara ${i+1}`)}</b>${f.data?previewMarkup(f.data):""}</div>`).join("")}
 function openScanner(file){
@@ -202,50 +202,10 @@ function editDocument(id,cat){
   await vaultSaveDocs();render();openCategory(d.cat);
  };
 }
-function openCategory(cat){let list=docs.filter(d=>d.cat===cat);show(`<h2>${esc(cat)}</h2><p>Documentos guardados en esta categoría. Toca «Abrir» para ver la fotografía o el PDF.</p>${list.length?`<div class="doc-list">${list.map(d=>`<div class="doc"><div style="flex:1"><strong>${esc(d.name)}</strong><small>${d.date?"Caduca: "+esc(d.date):"Sin fecha de caducidad"} · ${(d.files||[]).length} archivo(s)</small>${(d.files||[]).map(f=>`<button class="secondary" style="margin:8px 6px 0 0;padding:7px 10px;font-size:11px" data-open="${esc(f.key||"")}" data-mime="${esc(f.type||"application/octet-stream")}">Abrir ${esc(f.name||"archivo")}</button>`).join("")}</div><div style="display:flex;gap:6px;align-items:center"><button class="secondary" data-edit="${d.id}" style="padding:7px 10px;font-size:11px">Editar</button><button class="round" data-del="${d.id}">×</button></div></div>`).join("")}</div>`:`<div class="empty">Todavía no has añadido documentos aquí.</div>`}<div class="actions"><button class="secondary" id="close">Cerrar</button><button class="primary" id="addCat">＋ Añadir</button></div>`);$("#close").onclick=hide;$("#addCat").onclick=()=>addForm(cat);$("#sheet").querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{try{let record=await getFile(b.dataset.open);if(!record){alert("No se encuentra el archivo guardado. Vuelve a añadirlo.");return}let blob=await vaultDecryptBlob(record,vaultMasterKey,b.dataset.mime||"application/octet-stream");let url=URL.createObjectURL(blob);show(`<h2>Documento</h2><div style="background:#fff;border-radius:12px;padding:8px;text-align:center;max-height:65vh;overflow:auto">${blob.type.startsWith("image/")?`<img src="${url}" style="max-width:100%;height:auto">`:blob.type==="application/pdf"?`<iframe src="${url}" style="width:100%;height:60vh;border:0"></iframe>`:`<p>Este tipo de archivo no se puede previsualizar aquí.</p>`}</div><div class="actions"><button class="primary" id="backDoc">Volver a documentos</button></div>`);$("#backDoc").onclick=()=>openCategory(cat)}catch(e){alert("No se pudo abrir el documento en este navegador.")}});$("#sheet").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editDocument(+b.dataset.edit,cat));$("#sheet").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{docs=docs.filter(d=>d.id!==+b.dataset.del);await vaultSaveDocs();openCategory(cat);render()})}
+function openCategory(cat){let list=docs.filter(d=>d.cat===cat);show(`<h2>${esc(cat)}</h2><p>Documentos guardados en esta categoría. Toca «Abrir» para ver la fotografía o el PDF.</p>${list.length?`<div class="doc-list">${list.map(d=>`<div class="doc"><div style="flex:1"><strong>${esc(d.name)}</strong><small>${d.date?"Caduca: "+esc(d.date):"Sin fecha de caducidad"} · ${(d.files||[]).length} archivo(s)</small>${(d.files||[]).map(f=>`<button class="secondary" style="margin:8px 6px 0 0;padding:7px 10px;font-size:11px" data-open="${esc(f.key||"")}" data-mime="${esc(f.type||"application/octet-stream")}">Abrir ${esc(f.name||"archivo")}</button>`).join("")}</div><div style="display:flex;gap:6px;align-items:center"><button class="secondary" data-edit="${d.id}" style="padding:7px 10px;font-size:11px">Editar</button><button class="round" data-del="${d.id}">×</button></div></div>`).join("")}</div>`:`<div class="empty">Todavía no has añadido documentos aquí.</div>`}<div class="actions"><button class="secondary" id="close">Cerrar</button><button class="primary" id="addCat">＋ Añadir</button></div>`);$("#close").onclick=hide;$("#addCat").onclick=()=>addForm(cat);$("#sheet").querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{try{let record=await getFile(b.dataset.open);if(!record){alert("No se encuentra el archivo guardado. Vuelve a añadirlo.");return}let blob=record instanceof Blob?record:await vaultDecryptBlob(record,vaultMasterKey,b.dataset.mime||"application/octet-stream");let url=URL.createObjectURL(blob);show(`<h2>Documento</h2><div style="background:#fff;border-radius:12px;padding:8px;text-align:center;max-height:65vh;overflow:auto">${blob.type.startsWith("image/")?`<img src="${url}" style="max-width:100%;height:auto">`:blob.type==="application/pdf"?`<iframe src="${url}" style="width:100%;height:60vh;border:0"></iframe>`:`<p>Este tipo de archivo no se puede previsualizar aquí.</p>`}</div><div class="actions"><button class="primary" id="backDoc">Volver a documentos</button></div>`);$("#backDoc").onclick=()=>openCategory(cat)}catch(e){alert("No se pudo abrir el documento en este navegador.")}});$("#sheet").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editDocument(+b.dataset.edit,cat));$("#sheet").querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{docs=docs.filter(d=>d.id!==+b.dataset.del);await vaultSaveDocs();openCategory(cat);render()})}
 function all(){show(`<h2>Mi cartera</h2><p>Todos tus documentos en un solo lugar. Pulsa sobre uno para abrir su categoría.</p>${docs.length?`<div class="doc-list">${docs.slice().sort((a,b)=>a.name.localeCompare(b.name,"es")).map(d=>`<button class="doc" data-goto="${esc(d.cat)}" style="width:100%;text-align:left;color:inherit"><div><strong>${esc(d.name)}</strong><small>${esc(d.cat)} · ${d.date?("Caduca: "+esc(d.date)):"Sin fecha de caducidad"} · ${(d.files||[]).length} archivo(s)</small></div><span aria-hidden="true">›</span></button>`).join("")}</div>`:`<div class="empty">Tu cartera está preparada. Añade tu primer documento para empezar.</div>`}<div class="actions"><button class="secondary" id="close">Cerrar</button><button class="primary" id="add">＋ Añadir</button></div>`);$("#close").onclick=hide;$("#add").onclick=()=>addForm();$("#sheet").querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>openCategory(b.dataset.goto))}
-$("#addMain").onclick=()=>addForm();$("#allDocs").onclick=all;$("#settings").onclick=()=>show(`<h2>Seguridad de la cartera</h2>
-<p>Como todavía puedes entrar con tu PIN actual, puedes renovar desde dentro la clave de recuperación y cambiar el PIN sin depender de la recuperación que está fallando.</p>
-<label>PIN actual</label><input id="secCurrentPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN actual">
-<label>Nuevo PIN (4 cifras)</label><input id="secNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN">
-<label>Repite el nuevo PIN</label><input id="secConfirmPin" type="password" inputmode="numeric" maxlength="4" placeholder="Repite el nuevo PIN">
-<p id="secError" style="color:#ffb4a9;min-height:18px"></p>
-<div class="actions"><button class="secondary" id="close">Cancelar</button><button class="primary" id="rotateSecurity">Cambiar PIN y clave</button></div>`);
-$("#close").onclick=hide;
-$("#rotateSecurity").onclick=async()=>{
- const err=$("#secError"),current=$("#secCurrentPin").value,nextPin=$("#secNewPin").value,confirm=$("#secConfirmPin").value;
- try{
-  if(!/^\d{4}$/.test(current)){err.textContent="Introduce el PIN actual de cuatro cifras.";return}
-  if(!/^\d{4}$/.test(nextPin)||nextPin!==confirm){err.textContent="El nuevo PIN debe tener cuatro cifras y coincidir.";return}
-  const meta=JSON.parse(localStorage.getItem(PIN_META_KEY)||"{}");
-  if(await pinDigest(current,meta.salt)!==meta.hash){err.textContent="El PIN actual no coincide. No se ha cambiado nada.";return}
-  if(!vaultMasterKey){err.textContent="La cartera no está desbloqueada. Vuelve a entrar con tu PIN actual.";return}
-  const freshKey=randomRecoveryKey();
-  const updated={...meta};
-  updated.pinWrap=await vaultWrapMasterKey(vaultMasterKey,nextPin);
-  updated.recoveryWrap=await vaultWrapMasterKey(vaultMasterKey,freshKey);
-  updated.salt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));
-  updated.hash=await pinDigest(nextPin,updated.salt);
-  updated.recoverySalt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));
-  updated.recoveryHash=await pinDigest(freshKey,updated.recoverySalt);
-  updated.recoveryLength=8;
-  // Verify both new wrappers before committing any change.
-  await vaultUnwrapMasterKey(updated.pinWrap,nextPin);
-  await vaultUnwrapMasterKey(updated.recoveryWrap,freshKey);
-  localStorage.setItem(PIN_META_KEY,JSON.stringify(updated));
-  localStorage.removeItem(PIN_GUARD_KEY);
-  localStorage.removeItem(RECOVERY_GUARD_KEY);
-  pendingRecoveryKey=freshKey;pendingRecoveryRotation=true;
-  hide();
-  document.getElementById("recoveryCode").textContent=freshKey;
-  document.getElementById("pinTitle").textContent="Guarda tu nueva clave";
-  document.getElementById("pinIntro").textContent="PIN y clave actualizados. Guarda esta nueva clave de recuperación de 8 números en un lugar seguro.";
-  document.getElementById("recoveryPanel").style.display="none";
-  document.getElementById("recoverySetup").style.display="block";
-  document.getElementById("savedRecovery").textContent="Ya he guardado la nueva clave · Continuar";
-  pinGate.style.display="flex";
- }catch(e){err.textContent="No se ha cambiado nada. Error al preparar las nuevas claves: "+(e&&e.message?e.message:"error desconocido")}
-};
+$("#addMain").onclick=()=>addForm();$("#allDocs").onclick=all;$("#settings").onclick=()=>show(`<h2>Privacidad de la cartera</h2><p>La cartera se guarda únicamente en este dispositivo. El acceso queda protegido por el bloqueo de pantalla de tu móvil. No hay PIN adicional en la aplicación.</p><p>Recuerda mantener protegido el teléfono y hacer copias de seguridad de tus documentos importantes.</p><div class="actions"><button class="primary" id="close">Cerrar</button></div>`);$("#close").onclick=hide;
+
 $("#addPdf").onclick=()=>addForm("",true);$("#searchBtn").onclick=()=>{show(`<h2>Buscar documentos</h2><input id="q" placeholder="Escribe para buscar…"><div class="doc-list search" id="results"></div><div class="actions"><button class="secondary" id="close">Cerrar</button></div>`);$("#close").onclick=hide;const updateResults=()=>{$("#results").innerHTML=docs.filter(d=>(d.name+" "+d.cat).toLowerCase().includes($("#q").value.toLowerCase())).map(d=>`<button class="doc" data-result="${esc(d.cat)}" style="width:100%;text-align:left;color:inherit"><div><strong>${esc(d.name)}</strong><small>${esc(d.cat)}</small></div><span aria-hidden="true">›</span></button>`).join("")||'<div class="empty">No se encontraron documentos.</div>';$("#results").querySelectorAll("[data-result]").forEach(b=>b.onclick=()=>openCategory(b.dataset.result))};$("#q").oninput=updateResults;updateResults()};
 $("#expiry").onclick=()=>{
  const today=new Date();today.setHours(0,0,0,0);
@@ -282,70 +242,13 @@ async function vaultRecoverWithKey(key,newPin,meta){if(!vaultCryptoAvailable())t
 const VAULT_DOCS_KEY="mcd_stsc_v5_docs_cipher";
 async function vaultEncryptText(text,masterKey){const iv=crypto.getRandomValues(new Uint8Array(12));const bytes=new TextEncoder().encode(text);const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},masterKey,bytes);return {v:1,iv:vaultBytesToB64(iv),cipher:vaultBytesToB64(cipher)}}
 async function vaultDecryptText(record,masterKey){if(!record||record.v!==1)throw new Error("Datos cifrados no compatibles");const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:vaultB64ToBytes(record.iv)},masterKey,vaultB64ToBytes(record.cipher));return new TextDecoder().decode(plain)}
-async function vaultSaveDocs(){if(!vaultMasterKey)throw new Error("La cartera está bloqueada");const encrypted=await vaultEncryptText(JSON.stringify(docs),vaultMasterKey);localStorage.setItem(VAULT_DOCS_KEY,JSON.stringify(encrypted))}
-async function vaultLoadDocs(){if(!vaultMasterKey)throw new Error("La cartera está bloqueada");const stored=localStorage.getItem(VAULT_DOCS_KEY);if(stored){docs=JSON.parse(await vaultDecryptText(JSON.parse(stored),vaultMasterKey));return}docs=[];await vaultSaveDocs()}
+const PLAIN_DOCS_KEY="mcd_stsc_v14_docs";
+async function vaultSaveDocs(){localStorage.setItem(PLAIN_DOCS_KEY,JSON.stringify(docs))}
+async function vaultLoadDocs(){const stored=localStorage.getItem(PLAIN_DOCS_KEY);docs=stored?JSON.parse(stored):[];}
 
-// Bloqueo local por PIN y recuperación mediante clave personal.
-// El PIN abre la llave maestra; los archivos y fichas se descifran solo tras el desbloqueo.
-const PIN_META_KEY="mcd_stsc_v5_pin_meta";
-const PIN_GUARD_KEY="mcd_stsc_v8_pin_guard";
-function readPinGuard(){try{const g=JSON.parse(localStorage.getItem(PIN_GUARD_KEY)||"null");return g&&Number.isFinite(g.fails)&&Number.isFinite(g.until)?g:{fails:0,until:0}}catch(e){return {fails:0,until:0}}}
-function writePinGuard(g){localStorage.setItem(PIN_GUARD_KEY,JSON.stringify(g))}
-
-const pinGate=document.getElementById("pinGate"), pinInput=document.getElementById("pinInput"), pinConfirm=document.getElementById("pinConfirm"), pinError=document.getElementById("pinError");
-let pinUnlocked=false, pinLastActivity=Date.now(), pinFailCount=0, pinWaitUntil=0, pendingRecoveryKey="", pendingPinMeta=null, pendingRecoveryRotation=false;
-const pinBytesToHex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
-async function pinDigest(secret,saltHex){const salt=new Uint8Array(saltHex.match(/.{2}/g).map(x=>parseInt(x,16)));const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},material,256);return pinBytesToHex(bits)}
-function randomRecoveryKey(){let out="";while(out.length<8){const b=crypto.getRandomValues(new Uint8Array(16));for(const x of b){if(x<250){out+=String(x%10);if(out.length===8)break}}}return out}
-function setPinUI(mode){document.getElementById("recoverySetup").style.display="none";document.getElementById("recoveryPanel").style.display="none";document.getElementById("pinSubmit").style.display="block";document.getElementById("showRecovery").style.display=mode==="locked"?"inline-block":"none";pinInput.style.display="block";pinConfirm.style.display=mode==="setup"?"block":"none"}
-function pinShow(mode){pinUnlocked=false;pinGate.style.display="flex";pinInput.value="";pinConfirm.value="";pinError.textContent="";const exists=!!localStorage.getItem(PIN_META_KEY);setPinUI(exists?"locked":"setup");document.getElementById("pinTitle").textContent=mode==="locked"?"Cartera bloqueada":exists?"Desbloquear cartera":"Protege tu cartera";document.getElementById("pinIntro").textContent=exists?"Introduce tu PIN de cuatro cifras.":"Crea un PIN de cuatro cifras. Guarda la clave de recuperación que aparecerá después.";document.getElementById("pinSubmit").textContent=exists?"Entrar":"Crear PIN";setTimeout(()=>pinInput.focus(),80)}
-async function pinSubmit(){
- const pin=pinInput.value,confirm=pinConfirm.value,metaRaw=localStorage.getItem(PIN_META_KEY);
- if(!/^\d{4}$/.test(pin)){pinError.textContent="Introduce exactamente cuatro números.";return}
- if(!metaRaw){
-  if(pin!==confirm){pinError.textContent="Los dos PIN no coinciden.";return}
-  const salt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16))),hash=await pinDigest(pin,salt),recoveryKey=randomRecoveryKey(),recoverySalt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16))),recoveryHash=await pinDigest(recoveryKey,recoverySalt);
-  pendingPinMeta={salt,hash,recoverySalt,recoveryHash,version:2};pendingRecoveryKey=recoveryKey;
-  pinInput.style.display="none";pinConfirm.style.display="none";document.getElementById("pinSubmit").style.display="none";document.getElementById("showRecovery").style.display="none";
-  document.getElementById("pinTitle").textContent="Guarda tu clave";document.getElementById("pinIntro").textContent="Esta clave solo se muestra ahora. Son 8 números en un único bloque. Guárdala antes de continuar.";
-  document.getElementById("recoveryCode").textContent=recoveryKey;document.getElementById("recoverySetup").style.display="block";return;
- }
- const guard=readPinGuard(),now=Date.now();
- if(guard.until>now){const seconds=Math.ceil((guard.until-now)/1000);pinError.textContent=`Cartera bloqueada por seguridad. Espera ${seconds} segundos antes de volver a intentarlo.`;return}
- if(guard.until&&guard.until<=now){guard.fails=0;guard.until=0;writePinGuard(guard)}
- const meta=JSON.parse(metaRaw),hash=await pinDigest(pin,meta.salt);
- if(hash===meta.hash){
-  try{await vaultUnlockWithPin(pin,meta);writePinGuard({fails:0,until:0});pinFailCount=0;pinWaitUntil=0;await pinUnlock()}
-  catch(e){pinError.textContent=e.message||"No se pudo desbloquear el cifrado."}
- }else{
-  guard.fails++;pinFailCount=guard.fails;
-  if(guard.fails>=3){guard.fails=3;guard.until=Date.now()+30000;writePinGuard(guard);pinInput.value="";pinError.textContent="Tres PIN incorrectos. La cartera queda bloqueada durante 30 segundos. El PIN correcto tampoco funcionará hasta que termine la espera."}
-  else{writePinGuard(guard);pinError.textContent=`PIN incorrecto. Te quedan ${3-guard.fails} intentos antes del bloqueo.`}
- }
-}
-async function pinUnlock(){await vaultLoadDocs();pinUnlocked=true;pinLastActivity=Date.now();pinGate.style.display="none";render()}
-function pinLock(){if(pinUnlocked)pinShow("locked")}
-document.getElementById("pinSubmit").addEventListener("click",pinSubmit);
-[pinInput,pinConfirm].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter")pinSubmit()}));
-document.getElementById("copyRecovery").onclick=async()=>{try{await navigator.clipboard.writeText(pendingRecoveryKey);pinError.textContent="Clave copiada. Guárdala también fuera del móvil."}catch(e){pinError.textContent="No se pudo copiar. Anótala manualmente."}};
-document.getElementById("savedRecovery").onclick=async()=>{try{if(pendingRecoveryRotation){pendingRecoveryRotation=false;pendingRecoveryKey="";document.getElementById("recoverySetup").style.display="none";await pinUnlock();return}const meta=pendingPinMeta;if(!meta)throw new Error("La configuración ha caducado. Vuelve a crear tu PIN.");await vaultInitialize(pinInput.value||pinConfirm.value,pendingRecoveryKey,meta);await vaultLoadDocs();localStorage.setItem(PIN_META_KEY,JSON.stringify(meta));localStorage.removeItem(PIN_GUARD_KEY);pendingRecoveryKey="";document.getElementById("recoverySetup").style.display="none";await pinUnlock()}catch(e){pinError.textContent=e.message||"No se pudo activar el cifrado. Abre la cartera desde HTTPS."}};
-document.getElementById("showRecovery").onclick=()=>{pinInput.style.display="none";pinConfirm.style.display="none";document.getElementById("pinSubmit").style.display="none";document.getElementById("showRecovery").style.display="none";document.getElementById("recoveryPanel").style.display="block";document.getElementById("pinTitle").textContent="Recuperar cartera";document.getElementById("pinIntro").textContent="Usa tu clave personal para restablecer el PIN.";pinError.textContent=""};
-document.getElementById("cancelRecovery").onclick=()=>pinShow("locked");
-const recoveryInput=document.getElementById("recoveryInput"),recoveryLength=document.getElementById("recoveryLength");
-function normalizedRecoveryInput(){return recoveryInput.value.toUpperCase().replace(/[\s-]/g,"")}
-function updateRecoveryLength(){const n=normalizedRecoveryInput().length;recoveryLength.textContent=`${n} caracteres introducidos`;recoveryLength.style.color=(n===8||n===24||n===48)?"#8ee0b0":"#b6c6dc"}
-recoveryInput.addEventListener("input",updateRecoveryLength);
-document.getElementById("clearRecovery").onclick=()=>{recoveryInput.value="";updateRecoveryLength();recoveryInput.focus()};
-document.getElementById("pasteRecovery").onclick=async()=>{try{if(!navigator.clipboard?.readText)throw new Error("No disponible");const value=await navigator.clipboard.readText();if(!value)throw new Error("Vacío");recoveryInput.value=value.trim();updateRecoveryLength();recoveryInput.focus();pinError.textContent="Clave pegada. Comprueba que indique 8, 24 o 48 caracteres."}catch(e){pinError.textContent="No se pudo leer el portapapeles automáticamente. Mantén pulsado dentro del campo y elige «Pegar».";recoveryInput.focus()}};
-
-// Limitación local: el contador persiste entre aperturas normales, pero borrar los datos del navegador puede reiniciarlo.
-const RECOVERY_GUARD_KEY="mcd_stsc_v12_recovery_guard";
-function recoveryGuard(){try{return JSON.parse(localStorage.getItem(RECOVERY_GUARD_KEY))||{fails:0,stage:0,until:0}}catch(e){return {fails:0,stage:0,until:0}}}
-function recoveryWaitMessage(until){const secs=Math.max(1,Math.ceil((until-Date.now())/1000));const mins=Math.ceil(secs/60);return mins>1?`Demasiados intentos. Vuelve a probar dentro de ${mins} minutos.`:`Demasiados intentos. Vuelve a probar dentro de ${secs} segundos.`}
-document.getElementById("recoverSubmit").onclick=async()=>{const guard=recoveryGuard();if(Date.now()<guard.until){pinError.textContent=recoveryWaitMessage(guard.until);return}const key=normalizedRecoveryInput(),p=document.getElementById("newPin").value,c=document.getElementById("newPinConfirm").value;const meta=JSON.parse(localStorage.getItem(PIN_META_KEY)||"{}");if(!meta.recoverySalt||!meta.recoveryHash){pinError.textContent="Esta cartera no tiene clave de recuperación configurada.";return}if(!/^(?:[0-9]{8}|[0-9A-F]{24}|[0-9A-F]{48})$/.test(key)){pinError.textContent=`La clave nueva debe tener 8 números; las antiguas pueden tener 24 o 48 caracteres. Has introducido ${key.length}.`;return}if(!/^\d{4}$/.test(p)||p!==c){pinError.textContent="El nuevo PIN debe tener cuatro cifras y coincidir.";return}const digest=await pinDigest(key,meta.recoverySalt);if(digest!==meta.recoveryHash){guard.fails++;if(guard.fails>=3){guard.fails=3;guard.stage++;const waitMs=guard.stage===1?5*60*1000:guard.stage===2?15*60*1000:60*60*1000;guard.until=Date.now()+waitMs;pinError.textContent=recoveryWaitMessage(guard.until)}else{pinError.textContent=`Clave incorrecta. Te quedan ${3-guard.fails} intentos antes del bloqueo.`}localStorage.setItem(RECOVERY_GUARD_KEY,JSON.stringify(guard));return}try{const master=await vaultUnwrapMasterKey(meta.recoveryWrap,key);const newRecovery=randomRecoveryKey();const next={...meta};next.pinWrap=await vaultWrapMasterKey(master,p);next.recoveryWrap=await vaultWrapMasterKey(master,newRecovery);next.salt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));next.hash=await pinDigest(p,next.salt);next.recoverySalt=pinBytesToHex(crypto.getRandomValues(new Uint8Array(16)));next.recoveryHash=await pinDigest(newRecovery,next.recoverySalt);next.recoveryLength=8;await vaultUnwrapMasterKey(next.pinWrap,p);vaultMasterKey=master;localStorage.setItem(PIN_META_KEY,JSON.stringify(next));localStorage.removeItem(RECOVERY_GUARD_KEY);pendingRecoveryKey=newRecovery;pendingRecoveryRotation=true;document.getElementById("recoveryPanel").style.display="none";document.getElementById("recoveryCode").textContent=newRecovery;document.getElementById("pinTitle").textContent="Guarda tu nueva clave";document.getElementById("pinIntro").textContent="PIN actualizado. La clave antigua queda sustituida. Guarda esta nueva clave de 8 caracteres antes de continuar.";document.getElementById("recoverySetup").style.display="block";document.getElementById("savedRecovery").textContent="Ya he guardado la nueva clave · Entrar";document.getElementById("copyRecovery").onclick=async()=>{try{await navigator.clipboard.writeText(pendingRecoveryKey);pinError.textContent="Nueva clave copiada. Guárdala también fuera del móvil."}catch(e){pinError.textContent="No se pudo copiar. Utiliza una captura o anótala en un lugar seguro."}};pinError.textContent="PIN nuevo comprobado. Guarda la nueva clave de recuperación."}catch(e){pinError.textContent="La clave coincide, pero no se pudo abrir la llave cifrada de recuperación: "+(e&&e.message?e.message:"error desconocido")+". No se ha cambiado el PIN ni se han tocado los documentos. Como el PIN anterior todavía funciona, entra con él y usa Ajustes → Seguridad para renovar ambas claves."}};
-["click","touchstart","keydown"].forEach(evt=>document.addEventListener(evt,()=>{if(pinUnlocked)pinLastActivity=Date.now()},{passive:true}));document.addEventListener("visibilitychange",()=>{if(document.hidden&&!mediaPickerInProgress)pinLock()});
-window.addEventListener("focus",()=>{if(mediaPickerInProgress){setTimeout(()=>{if(mediaPickerInProgress){mediaPickerInProgress=false;pinLastActivity=Date.now()}},1200)}});
-setInterval(()=>{if(pinUnlocked&&Date.now()-pinLastActivity>120000&&!mediaPickerInProgress)pinLock()},5000);pinShow("start");
+// v14: acceso directo; sin PIN ni recuperación. Los datos se guardan localmente en este dispositivo.
+const pinGate=document.getElementById("pinGate");if(pinGate)pinGate.style.display="none";
+(async()=>{try{await vaultLoadDocs();render()}catch(e){console.error("No se pudo cargar la cartera",e);docs=[];render()}})();
 
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>

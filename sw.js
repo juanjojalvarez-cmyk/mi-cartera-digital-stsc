@@ -1,4 +1,4 @@
-const CACHE_NAME = "mcd-stsc-v13-shell";
+const CACHE_NAME = "mcd-stsc-v14-shell";
 const APP_SHELL = [
   "./",
   "./index.html",
